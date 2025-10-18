@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { EncryptionModule } from './encryption/encryption.module';
 
@@ -12,7 +11,6 @@ import { EncryptionModule } from './encryption/encryption.module';
     }),
     EncryptionModule,
   ],
-  controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}

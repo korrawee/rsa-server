@@ -25,6 +25,9 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+> ### **Note**  
+> The repository ships with sample RSA `.pem` files and `.env` pointers to simplify local setup. Treat them as development placeholders only—store real keys in a managed secrets service (e.g., AWS Secrets Manager, GCP Secret Manager) before deploying to production.
+
 ## Project setup
 
 ```bash

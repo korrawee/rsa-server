@@ -6,14 +6,13 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const config = new DocumentBuilder()
-  .setTitle('RSA Server API Document')
-  .setVersion('1.0')
-  .build();
+    .setTitle('RSA Server API Document')
+    .setVersion('1.0')
+    .build();
 
-const documentFactory = () => SwaggerModule.createDocument(app, config);
+  const documentFactory = () => SwaggerModule.createDocument(app, config);
 
-SwaggerModule.setup('api-docs', app, documentFactory);
-
+  SwaggerModule.setup('api-docs', app, documentFactory);
 
   await app.listen(process.env.PORT ?? 8080);
 }

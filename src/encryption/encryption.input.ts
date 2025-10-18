@@ -1,14 +1,29 @@
-import { IsString, Length } from "class-validator";
+import { IsString, Length } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class GetEncryptDataInput {
-    @IsString()
-    @Length(0, 2000)
-    payload: string;
+  @ApiProperty({
+    description: 'Plaintext to encrypt',
+    minLength: 0,
+    maxLength: 2000,
+    example: 'hello world',
+  })
+  @IsString()
+  @Length(0, 2000)
+  payload: string;
 }
 
 export class GetDecryptDataInput {
-    @IsString()
-    data1: string
-    @IsString()
-    data2: string
+  @ApiProperty({
+    description: 'RSA encrypted AES key returned in data1',
+    example: 'Base64String==',
+  })
+  @IsString()
+  data1: string;
+  @ApiProperty({
+    description: 'AES encrypted payload (IV + ciphertext) returned in data2',
+    example: 'Base64String==',
+  })
+  @IsString()
+  data2: string;
 }

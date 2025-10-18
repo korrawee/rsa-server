@@ -7,6 +7,7 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('RSA Server API Document')
+    .setDescription('REST API for encrypting and decrypting payloads using a hybrid RSA/AES scheme.')
     .setVersion('1.0')
     .build();
 

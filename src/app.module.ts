@@ -8,7 +8,7 @@ import { EncryptionModule } from './encryption/encryption.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: '.env',
+      envFilePath: '.env.example',
     }),
     EncryptionModule,
   ],
